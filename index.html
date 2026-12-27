@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3eee2">
+<meta name="description" content="Un mandala personal para cultivar hábitos, día a día.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Mi mandala de hábitos</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <header class="hero">
+    <div class="eyebrow">UN AÑO PARA FLORECER</div>
+    <h1>La belleza de<br><em>lo que cultivas</em></h1>
+    <p>MI MANDALA DE HÁBITOS</p>
+    <div class="controls">
+      <label>Mes <input id="month" type="month"></label>
+      <label class="title-input">Mi intención <input id="title" maxlength="35" value="Mi mejor versión"></label>
+    </div>
+  </header>
+
+  <section class="layout">
+    <div class="wheel-wrap">
+      <svg id="wheel" viewBox="0 0 440 440" role="group" aria-label="Mandala interactivo"></svg>
+      <div class="legend"><span><i class="done-dot"></i>Cultivado</span><span><i class="empty-dot"></i>Pendiente</span></div>
+    </div>
+    <aside class="side">
+      <div class="stats">
+        <article><small>CONSTANCIA</small><strong id="percent">0%</strong><span>del mes</span></article>
+        <article><small>MARCAS</small><strong id="count">0</strong><span>hábitos cumplidos</span></article>
+      </div>
+      <section>
+        <div class="section-title">01 · Mis semillas</div>
+        <div id="habit-list" class="habit-list"></div>
+        <button id="add" class="button primary full">＋ Añadir un hábito</button>
+        <p class="hint">Puedes personalizar hasta 10 hábitos.</p>
+      </section>
+      <section class="progress-card">
+        <div class="progress-heading"><span>Tu jardín este mes</span><b id="ratio">0 / 0</b></div>
+        <div class="track"><div id="bar"></div></div>
+        <p id="message">Todo comienza con una pequeña decisión.</p>
+      </section>
+    </aside>
+  </section>
+
+  <section class="daily panel">
+    <div class="section-title">02 · Tu pequeño ritual diario</div>
+    <p>Elige un día y un hábito, o toca directamente un segmento de la rueda para marcarlo.</p>
+    <div class="daily-controls">
+      <label>Día <select id="day"></select></label>
+      <label>Hábito <select id="habit"></select></label>
+      <button id="mark" class="button primary">Marcar cumplimiento</button>
+    </div>
+    <div id="feedback" class="hint" aria-live="polite">Cada anillo representa un hábito; cada porción, un día.</div>
+  </section>
+
+  <section class="exports">
+    <div class="section-title">03 · Guarda tu mandala</div>
+    <div class="export-buttons">
+      <button id="svg-export" class="button">↓ SVG editable</button>
+      <button id="png-export" class="button">↓ Imagen PNG</button>
+      <button id="csv-export" class="button">↓ CSV para Excel</button>
+      <button id="print" class="button">Imprimir / PDF</button>
+      <button id="backup" class="button">Copia de seguridad</button>
+      <label class="button import-label">Restaurar copia<input id="restore" type="file" accept="application/json"></label>
+    </div>
+    <p class="hint">Los datos se guardan automáticamente en este dispositivo. Haz una copia de seguridad si vas a cambiar de móvil o navegador.</p>
+  </section>
+
+  <footer>
+    <span>Pequeños pasos. Cambios reales.</span>
+    <button id="clear" class="text-button">Vaciar marcas del mes</button>
+    <button id="reset" class="text-button">Restablecer hábitos</button>
+    <span id="install-note" class="install-note">Para instalar: abre el menú del navegador y elige «Instalar aplicación» o «Añadir a pantalla de inicio».</span>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
